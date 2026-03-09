@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CloudDeploy — My Setup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #050a0f;
+      --surface: #0d1821;
+      --border: #1a2e42;
+      --accent: #00d4ff;
+      --accent2: #0077ff;
+      --text: #c8dce8;
+      --muted: #4a6a82;
+      --white: #eaf4fb;
+      --green: #00ff99;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(5,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .logo span { color: var(--white); }
+
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover, nav ul a.active { color: var(--accent); }
+
+    .page-header {
+      position: relative;
+      z-index: 1;
+      padding: 10rem 3rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .page-header p {
+      margin-top: 1.2rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 3rem 6rem;
+    }
+
+    /* Architecture diagram */
+    .arch {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 3rem;
+      margin-bottom: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arch::before {
+      content: '// ARCHITECTURE';
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+    }
+
+    .arch-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+      row-gap: 1.5rem;
+    }
+
+    .arch-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 120px;
+    }
+
+    .arch-box {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 1rem 1.5rem;
+      text-align: center;
+      border-radius: 4px;
+      transition: border-color 0.2s;
+      width: 130px;
+    }
+
+    .arch-box:hover { border-color: var(--accent); }
+
+    .arch-box .icon { font-size: 1.8rem; margin-bottom: 0.4rem; }
+
+    .arch-box .name {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .arch-box .desc {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .arch-arrow {
+      font-family: 'Space Mono', monospace;
+      color: var(--accent);
+      font-size: 1.2rem;
+      padding: 0 0.5rem;
+      opacity: 0.6;
+    }
+
+    /* Steps */
+    .steps-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5px;
+      background: var(--border);
+    }
+
+    .step-inner {
+      display: contents;
+    }
+
+    .step-num {
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.2rem;
+      color: var(--accent);
+      font-weight: 700;
+      padding: 2rem 0;
+    }
+
+    .step-body {
+      background: var(--surface);
+      padding: 2rem;
+      transition: background 0.2s;
+    }
+
+    .step-body:hover { background: #101e2d; }
+
+    .step-body h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-body p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .step-body code {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      background: var(--bg);
+      color: var(--green);
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+    }
+
+    /* Spec table */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 3rem;
+    }
+
+    .spec-table th {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 1rem 1.5rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-table td {
+      padding: 1rem 1.5rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .spec-table tr:hover td { background: var(--surface); }
+
+    .spec-table td:first-child {
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+    }
+
+    .spec-table td:last-child { color: var(--white); font-weight: 600; }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0,255,153,0.1);
+      color: var(--green);
+      border: 1px solid rgba(0,255,153,0.3);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">&lt;<span>cloud</span>deploy /&gt;</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="setup.html" class="active">My Setup</a></li>
+      <li><a href="assets.html">Assets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <div class="tag">// Infrastructure Overview</div>
+    <h1>How This Website<br>Was Deployed</h1>
+    <p>A full breakdown of the cloud architecture behind this site — from Azure VM creation to live deployment using Apache2 on Ubuntu.</p>
+  </div>
+
+  <div class="content">
+
+    <div class="arch">
+      <div class="arch-flow">
+        <div class="arch-node">
+          <div class="arch-box">
+            <div class="icon">👤</div>
+            <div class="name">USER</div>
+            <div class="desc">Browser Request</div>
+          </div>
+        </div>
+        <div class="arch-arrow">──▶</div>
+        <div class="arch-node">
+          <div class="arch-box">
+            <div class="icon">🌐</div>
+            <div class="name">PUBLIC IP</div>
+            <div class="desc">20.198.9.198</div>
+          </div>
+        </div>
+        <div class="arch-arrow">──▶</div>
+        <div class="arch-node">
+          <div class="arch-box">
+            <div class="icon">🔥</div>
+            <div class="name">FIREWALL</div>
+            <div class="desc">Azure NSG Port 80</div>
+          </div>
+        </div>
+        <div class="arch-arrow">──▶</div>
+        <div class="arch-node">
+          <div class="arch-box">
+            <div class="icon">⚙️</div>
+            <div class="name">APACHE2</div>
+            <div class="desc">Web Server</div>
+          </div>
+        </div>
+        <div class="arch-arrow">──▶</div>
+        <div class="arch-node">
+          <div class="arch-box">
+            <div class="icon">📄</div>
+            <div class="name">HTML FILES</div>
+            <div class="desc">/var/www/html</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps-label">// Deployment Steps</div>
+
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h3>Created Azure VM via Azure for Students</h3>
+        <p>Used the Azure Student subscription ($100 free credits) to provision a virtual machine in the <strong>Central India</strong> region. Chose Ubuntu 24.04 LTS as the operating system for its reliability and wide support.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h3>Connected via SSH from Windows</h3>
+        <p>Used PowerShell on Windows to SSH into the VM using the downloaded key file. Command: <code>ssh -i sohan_key.pem <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="46273c3334233335233406747668777f7e687f68777f7e">[email&#160;protected]</a></code></p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <h3>Installed Apache2 Web Server</h3>
+        <p>Ran <code>sudo apt update && sudo apt install apache2</code> to install the Apache HTTP server, which handles all incoming web requests on port 80.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <h3>Opened Port 80 in Azure Firewall</h3>
+        <p>Configured an inbound security rule in Azure's Network Security Group (NSG) to allow HTTP traffic on port 80, making the site publicly accessible.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-body">
+        <h3>Deployed HTML Files to /var/www/html</h3>
+        <p>Transferred website files using <code>scp</code> and placed them in Apache's default web root directory. The site became live immediately after.</p>
+      </div>
+    </div>
+
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Detail</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cloud Provider</td>
+          <td>Microsoft Azure (Students)</td>
+          <td><span class="badge">● ACTIVE</span></td>
+        </tr>
+        <tr>
+          <td>VM Name</td>
+          <td>sohan</td>
+          <td><span class="badge">● RUNNING</span></td>
+        </tr>
+        <tr>
+          <td>OS</td>
+          <td>Ubuntu 24.04 LTS (x86_64)</td>
+          <td><span class="badge">● RUNNING</span></td>
+        </tr>
+        <tr>
+          <td>VM Size</td>
+          <td>Standard B2ats v2 — 2 vCPUs, 1 GiB RAM</td>
+          <td><span class="badge">● ACTIVE</span></td>
+        </tr>
+        <tr>
+          <td>Web Server</td>
+          <td>Apache2 1.24.0</td>
+          <td><span class="badge">● ACTIVE</span></td>
+        </tr>
+        <tr>
+          <td>Region</td>
+          <td>Central India (Zone 2)</td>
+          <td><span class="badge">● ACTIVE</span></td>
+        </tr>
+        <tr>
+          <td>Public IP</td>
+          <td>20.198.9.198</td>
+          <td><span class="badge">● ACTIVE</span></td>
+        </tr>
+      </tbody>
+    </ta

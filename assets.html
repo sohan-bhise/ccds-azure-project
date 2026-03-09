@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CloudDeploy — Assets</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #050a0f;
+      --surface: #0d1821;
+      --border: #1a2e42;
+      --accent: #00d4ff;
+      --accent2: #0077ff;
+      --text: #c8dce8;
+      --muted: #4a6a82;
+      --white: #eaf4fb;
+      --green: #00ff99;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(5,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .logo span { color: var(--white); }
+
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover, nav ul a.active { color: var(--accent); }
+
+    .page-header {
+      position: relative;
+      z-index: 1;
+      padding: 10rem 3rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .page-header p {
+      margin-top: 1.2rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* Architecture callout */
+    .callout {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem 3rem;
+    }
+
+    .callout-inner {
+      border: 1px solid var(--accent);
+      background: rgba(0, 212, 255, 0.04);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      border-radius: 3px;
+    }
+
+    .callout-icon { font-size: 2rem; }
+
+    .callout-text {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .callout-text strong { color: var(--accent); }
+
+    /* Image grid */
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem 6rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      .content { grid-template-columns: 1fr; }
+    }
+
+    .asset-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .asset-card:hover { border-color: var(--accent); }
+
+    .asset-img-wrap {
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .asset-img-wrap img {
+      max-width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .asset-info {
+      padding: 1.5rem;
+    }
+
+    .asset-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--white);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .asset-url {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      word-break: break-all;
+      line-height: 1.6;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0.8rem;
+      border-radius: 2px;
+    }
+
+    .asset-url span { color: var(--accent); }
+
+    .asset-badge {
+      display: inline-block;
+      margin-top: 1rem;
+      background: rgba(0,255,153,0.08);
+      color: var(--green);
+      border: 1px solid rgba(0,255,153,0.25);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 2px;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">&lt;<span>cloud</span>deploy /&gt;</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="setup.html">My Setup</a></li>
+      <li><a href="assets.html" class="active">Assets</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <div class="tag">// Azure Blob Storage</div>
+    <h1>Cloud-Hosted<br>Assets</h1>
+    <p>These images are <strong>not stored on the VM</strong>. They are served directly from <strong>Azure Blob Storage</strong> — a separate, scalable cloud storage service. This is how real-world applications separate static assets from their web servers.</p>
+  </div>
+
+  <div class="callout">
+    <div class="callout-inner">
+      <div class="callout-icon">☁️</div>
+      <div class="callout-text">
+        Storage Account: <strong>studentsstorage1234</strong> &nbsp;|&nbsp;
+        Container: <strong>assets</strong> &nbsp;|&nbsp;
+        Access Level: <strong>Blob (Public Read)</strong> &nbsp;|&nbsp;
+        Region: <strong>East Asia</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- <div class="asset-card">
+      <div class="asset-img-wrap">
+        <img src="https://studentsstorage1234.blob.core.windows.net/assets/ChatGPT Image Jan 23, 2026, 10_55_17 AM.png" alt="Asset 1" />
+      </div>
+      <div class="asset-info">
+        <div class="asset-name">ChatGPT Image Jan 23, 2026.png</div>
+        <div class="asset-url">
+          <span>https://</span>studentsstorage1234.blob.core.windows.net/<span>assets</span>/ChatGPT Image Jan 23, 2026, 10_55_17 AM.png
+        </div>
+        <div class="asset-badge">● SERVED FROM BLOB STORAGE</div>
+      </div>
+    </div> -->
+
+    <div class="asset-card">
+      <div class="asset-img-wrap">
+        <img src="https://studentsstorage1234.blob.core.windows.net/assets/CCDS.png" alt="CCDS" />
+      </div>
+      <div class="asset-info">
+        <div class="asset-name">CCDS.png</div>
+        <div class="asset-url">
+          <span>https://</span>studentsstorage1234.blob.core.windows.net/<span>assets</span>/CCDS.png
+        </div>
+        <div class="asset-badge">● SERVED FROM BLOB STORAGE</div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2026 — Built on Azure &nbsp;|&nbsp; CCDS Lab Assignment
+  </footer>
+
+</body>
+</html>

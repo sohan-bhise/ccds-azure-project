@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CloudDeploy — Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #050a0f;
+      --surface: #0d1821;
+      --border: #1a2e42;
+      --accent: #00d4ff;
+      --accent2: #0077ff;
+      --text: #c8dce8;
+      --muted: #4a6a82;
+      --white: #eaf4fb;
+      --green: #00ff99;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(5,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .logo span { color: var(--white); }
+
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover, nav ul a.active { color: var(--accent); }
+
+    .page-header {
+      position: relative;
+      z-index: 1;
+      padding: 10rem 3rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .page-header p {
+      margin-top: 1.2rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.7;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 3rem 6rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 700px) {
+      .content { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .info-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+      background: var(--border);
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      background: var(--surface);
+    }
+
+    .info-key {
+      padding: 1.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+    }
+
+    .info-val {
+      padding: 1.5rem;
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+    }
+
+    .info-val a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .info-val a:hover { text-decoration: underline; }
+
+    /* Terminal card */
+    .terminal {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .terminal-bar {
+      background: var(--surface);
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+    }
+
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+
+    .terminal-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-left: 0.5rem;
+    }
+
+    .terminal-body {
+      padding: 1.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 2;
+    }
+
+    .t-prompt { color: var(--green); }
+    .t-cmd { color: var(--white); }
+    .t-out { color: var(--muted); }
+    .t-val { color: var(--accent); }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1em;
+      background: var(--accent);
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">&lt;<span>cloud</span>deploy /&gt;</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="setup.html">My Setup</a></li>
+      <li><a href="assets.html">Assets</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <div class="tag">// Get In Touch</div>
+    <h1>Contact &<br>Project Info</h1>
+    <p>Details about the student behind this project and the course it was built for.</p>
+  </div>
+
+  <div class="content">
+
+    <div class="info-block">
+      <div class="info-row">
+        <div class="info-key">Name</div>
+        <div class="info-val">Sohan</div>
+      </div>
+      <div class="info-row">
+        <div class="info-key">Course</div>
+        <div class="info-val">Cloud Computing &amp; Distributed Systems</div>
+      </div>
+      <div class="info-row">
+        <div class="info-key">Assignment</div>
+        <div class="info-val">Azure VM Deployment Lab</div>
+      </div>
+      <div class="info-row">
+        <div class="info-key">Platform</div>
+        <div class="info-val">Microsoft Azure for Students</div>
+      </div>
+      <div class="info-row">
+        <div class="info-key">Live URL</div>
+        <div class="info-val"><a href="http://20.198.9.198">http://20.198.9.198</a></div>
+      </div>
+      <div class="info-row">
+        <div class="info-key">Year</div>
+        <div class="info-val">2026</div>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <span class="terminal-title">azureuser@sohan:~$</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="t-prompt">$ </span><span class="t-cmd">whoami</span></div>
+        <div class="t-val">sohan</div>
+        <br>
+        <div><span class="t-prompt">$ </span><span class="t-cmd">hostname -I</span></div>
+        <div class="t-val">172.16.0.4</div>
+        <br>
+        <div><span class="t-prompt">$ </span><span class="t-cmd">systemctl status apache2</span></div>
+        <div class="t-out">● apache2.service</div>
+        <div class="t-val">&nbsp;&nbsp;Active: active (running) ✓</div>
+        <br>
+        <div><span class="t-prompt">$ </span><span class="t-cmd">curl -s http://20.198.9.198 | head -1</span></div>
+        <div class="t-val">&lt;!DOCTYPE html&gt; ← you're here</div>
+        <br>
+        <div><span class="t-prompt">$ </span><span class="t-cmd">echo "Assignment complete."</span></div>
+        <div class="t-val">Assignment complete.</div>
+        <br>
+        <div><span class="t-prompt">$ </span><span class="cursor"></span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2026 — Built on Azure &nbsp;|&nbsp; CCDS Lab Assignment
+  </footer>
+
+</body>
+</html>
